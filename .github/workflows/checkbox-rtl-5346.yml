@@ -9,7 +9,7 @@ jobs:
   ios:
     if: github.repository == 'wilo101/react-native-paper'
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
@@ -43,6 +43,20 @@ jobs:
           fi
           echo "SIM_ID=$sim" >> "$GITHUB_ENV"
           cd example
+          # The visual fixture does not use the full demo app's navigation, updates,
+          # async storage or dev-client. Leave the package lock and test step intact.
+          node <<'NODE'
+          const fs = require('node:fs');
+          const files = ['package.json', 'app.json'];
+          const pkg = JSON.parse(fs.readFileSync(files[0], 'utf8'));
+          const keep = new Set(['expo', 'react', 'react-native', 'react-native-safe-area-context', 'react-native-reanimated', 'react-native-worklets']);
+          pkg.dependencies = Object.fromEntries(Object.entries(pkg.dependencies).filter(([name]) => keep.has(name)));
+          pkg.expo = {autolinking: {ios: {exclude: ['expo-dev-client', 'expo-dev-launcher', 'expo-dev-menu', 'expo-dev-menu-interface', 'expo-updates', 'expo-crypto', 'expo-font', 'expo-keep-awake', 'expo-splash-screen', 'expo-status-bar', '@react-native-async-storage/async-storage', '@react-native-masked-view/masked-view', 'react-native-gesture-handler', 'react-native-screens']}}};
+          fs.writeFileSync(files[0], JSON.stringify(pkg, null, 2));
+          const app = JSON.parse(fs.readFileSync(files[1], 'utf8'));
+          for (const key of ['owner', 'extra', 'runtimeVersion', 'updates', 'plugins']) delete app.expo[key];
+          fs.writeFileSync(files[1], JSON.stringify(app, null, 2));
+          NODE
           node "$yarn_bin" exec expo prebuild --platform ios --no-install
           cd ios
           pod install
@@ -51,7 +65,7 @@ jobs:
           scheme="$(basename "$workspace" .xcworkspace)"
           mkdir -p "$RUNNER_TEMP/paper-visual"
           set -o pipefail
-          xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$sim" -derivedDataPath "$RUNNER_TEMP/paper-build" CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/paper-visual/xcodebuild.log" | tail -80
+          xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$sim" -derivedDataPath "$RUNNER_TEMP/paper-build" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build | tee "$RUNNER_TEMP/paper-visual/xcodebuild.log" | tail -80
       - name: Capture the actual simulator
         run: |
           evidence="$RUNNER_TEMP/paper-visual"
