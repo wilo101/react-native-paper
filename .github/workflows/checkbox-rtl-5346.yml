@@ -70,7 +70,6 @@ jobs:
         run: |
           evidence="$RUNNER_TEMP/paper-visual"
           xcrun simctl bootstatus "$SIM_ID" -b
-          xcrun simctl status_bar "$SIM_ID" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
           app="$(find "$RUNNER_TEMP/paper-build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
           test -n "$app"
           id="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
