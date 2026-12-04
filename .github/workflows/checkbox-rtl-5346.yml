@@ -1,0 +1,80 @@
+name: Checkbox iOS RTL visual check
+on:
+  push:
+    branches: [ci/checkbox-rtl-ios-5346]
+    paths: [.github/workflows/checkbox-rtl-5346.yml]
+permissions:
+  contents: read
+jobs:
+  ios:
+    if: github.repository == 'wilo101/react-native-paper'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - name: Load the local before-and-after fixture
+        run: |
+          cp src/components/Checkbox/Checkbox.tsx src/components/Checkbox/CheckboxBefore.tsx
+          printf '%s' 'ZGlmZiAtLWdpdCBhL3NyYy9jb21wb25lbnRzL0NoZWNrYm94L0NoZWNrYm94LnRzeCBiL3NyYy9jb21wb25lbnRzL0NoZWNrYm94L0NoZWNrYm94LnRzeAppbmRleCAxOTRjNDM2Li40MWU5Y2U2IDEwMDY0NAotLS0gYS9zcmMvY29tcG9uZW50cy9DaGVja2JveC9DaGVja2JveC50c3gKKysrIGIvc3JjL2NvbXBvbmVudHMvQ2hlY2tib3gvQ2hlY2tib3gudHN4CkBAIC01NTgsOSArNTU4LDkgQEAgY29uc3QgQ2hlY2tib3ggPSAoewogICAgICAgICAgICAgICAgICAgICBzdHlsZT17WwogICAgICAgICAgICAgICAgICAgICAgIHN0eWxlcy5jaGVja21hcmtHbHlwaCwKICAgICAgICAgICAgICAgICAgICAgICB7IGJvcmRlckNvbG9yOiB2aXN1YWwuaWNvbkNvbG9yIH0sCi0gICAgICAgICAgICAgICAgICAgICAgLy8gTmF0aXZlIHBsYXRmb3JtcyBhdXRvLXN3YXAgYm9yZGVyIHNpZGVzIGluIFJUTCwgc28KLSAgICAgICAgICAgICAgICAgICAgICAvLyBwcmUtc3dhcCB0aGVtIHRvIHByZXNlcnZlIHRoZSBjaGVja21hcmsgb3JpZW50YXRpb24uCi0gICAgICAgICAgICAgICAgICAgICAgZGlyZWN0aW9uID09PSAncnRsJyAmJiBQbGF0Zm9ybS5PUyAhPT0gJ3dlYicKKyAgICAgICAgICAgICAgICAgICAgICAvLyBBbmRyb2lkIHN3YXBzIHRoZSBwaHlzaWNhbCBib3JkZXIgc2lkZXMgaW4gUlRMLgorICAgICAgICAgICAgICAgICAgICAgIC8vIGlPUyBhbmQgd2ViIGtlZXAgdGhlbSBhcyBkcmF3bi4KKyAgICAgICAgICAgICAgICAgICAgICBkaXJlY3Rpb24gPT09ICdydGwnICYmIFBsYXRmb3JtLk9TID09PSAnYW5kcm9pZCcKICAgICAgICAgICAgICAgICAgICAgICAgID8gc3R5bGVzLmNoZWNrbWFya0dseXBoUlRMCiAgICAgICAgICAgICAgICAgICAgICAgICA6IG51bGwsCiAgICAgICAgICAgICAgICAgICAgIF19CmRpZmYgLS1naXQgYS9zcmMvY29tcG9uZW50cy9fX3Rlc3RzX18vQ2hlY2tib3gvQ2hlY2tib3gudGVzdC50c3ggYi9zcmMvY29tcG9uZW50cy9fX3Rlc3RzX18vQ2hlY2tib3gvQ2hlY2tib3gudGVzdC50c3gKaW5kZXggYjhlY2QwZS4uZDE3MTVlZSAxMDA2NDQKLS0tIGEvc3JjL2NvbXBvbmVudHMvX190ZXN0c19fL0NoZWNrYm94L0NoZWNrYm94LnRlc3QudHN4CisrKyBiL3NyYy9jb21wb25lbnRzL19fdGVzdHNfXy9DaGVja2JveC9DaGVja2JveC50ZXN0LnRzeApAQCAtMywxMCArMywxMiBAQCBpbXBvcnQgewogICBQbGF0Zm9ybSwKICAgUHJlc3NhYmxlLAogICBTdHlsZVNoZWV0LAorICB0eXBlIFZpZXdTdHlsZSwKIH0gZnJvbSAncmVhY3QtbmF0aXZlJzsKIAogaW1wb3J0IHsgYWZ0ZXJFYWNoLCBkZXNjcmliZSwgZXhwZWN0LCBpdCwgamVzdCB9IGZyb20gJ0BqZXN0L2dsb2JhbHMnOwogCitpbXBvcnQgeyBMb2NhbGVQcm92aWRlciB9IGZyb20gJy4uLy4uLy4uL2NvcmUvbG9jYWxlJzsKIGltcG9ydCB7IGZpcmVFdmVudCwgcmVuZGVyLCBzY3JlZW4sIHVzZXJFdmVudCB9IGZyb20gJy4uLy4uLy4uL3Rlc3QtdXRpbHMnOwogaW1wb3J0IHsgdG9rZW5zIH0gZnJvbSAnLi4vLi4vLi4vdGhlbWUvdG9rZW5zJzsKIGltcG9ydCBDaGVja2JveCBmcm9tICcuLi8uLi9DaGVja2JveCc7CkBAIC0yNyw2ICsyOSw1NyBAQCBpdCgncmVuZGVycyBjaGVja2VkIENoZWNrYm94IHdpdGggb25QcmVzcycsIGFzeW5jICgpID0+IHsKICAgZXhwZWN0KHRyZWUpLnRvTWF0Y2hTbmFwc2hvdCgpOwogfSk7CiAKK2Rlc2NyaWJlKCdDaGVja2JveCBjaGVja21hcmsgZGlyZWN0aW9uJywgKCkgPT4geworICBpdC5lYWNoKFsKKyAgICBbJ2lvcycsICdydGwnLCAnbGVmdCddLAorICAgIFsnaW9zJywgJ2x0cicsICdsZWZ0J10sCisgICAgWydhbmRyb2lkJywgJ3J0bCcsICdyaWdodCddLAorICAgIFsnYW5kcm9pZCcsICdsdHInLCAnbGVmdCddLAorICAgIFsnd2ViJywgJ3J0bCcsICdsZWZ0J10sCisgIF0gYXMgY29uc3QpKAorICAgICdkcmF3cyB0aGUgc2hvcnQgc3Ryb2tlIG9uIHRoZSBjb3JyZWN0IHNpZGUgZm9yICVzIGluICVzJywKKyAgICBhc3luYyAob3MsIGRpcmVjdGlvbiwgc2lkZSkgPT4geworICAgICAgamVzdC5yZXBsYWNlUHJvcGVydHkoUGxhdGZvcm0sICdPUycsIG9zKTsKKworICAgICAgYXdhaXQgcmVuZGVyKAorICAgICAgICA8TG9jYWxlUHJvdmlkZXIgZGlyZWN0aW9uPXtkaXJlY3Rpb259PgorICAgICAgICAgIDxDaGVja2JveAorICAgICAgICAgICAgc3RhdHVzPSJjaGVja2VkIgorICAgICAgICAgICAgb25QcmVzcz17KCkgPT4ge319CisgICAgICAgICAgICBhcmlhLWxhYmVsPSJOb3RpZnkgbWUiCisgICAgICAgICAgLz4KKyAgICAgICAgPC9Mb2NhbGVQcm92aWRlcj4KKyAgICAgICk7CisKKyAgICAgIC8vIFRoZSBtYXJrIGlzIGRyYXduIHdpdGggYm9yZGVycywgd2l0aG91dCBhIHNlcGFyYXRlIGFjY2Vzc2libGUgbm9kZS4KKyAgICAgIGNvbnN0IGZpbmRHbHlwaCA9ICgKKyAgICAgICAgbm9kZTogTm9uTnVsbGFibGU8dHlwZW9mIHNjcmVlbi5yb290PgorICAgICAgKTogVmlld1N0eWxlIHwgdW5kZWZpbmVkID0+IHsKKyAgICAgICAgLy8gZXNsaW50LWRpc2FibGUtbmV4dC1saW5lIG5vLXJlc3RyaWN0ZWQtc3ludGF4IC0tIFRoZSBib3JkZXIgZ2VvbWV0cnkgaXMgdGhlIHZpc2libGUgY2hlY2ttYXJrLgorICAgICAgICBjb25zdCBzdHlsZSA9IFN0eWxlU2hlZXQuZmxhdHRlbjxWaWV3U3R5bGU+KG5vZGUucHJvcHMuc3R5bGUpOworICAgICAgICBpZiAoc3R5bGU/LmJvcmRlckJvdHRvbVdpZHRoICYmIHN0eWxlLnRyYW5zZm9ybSkgcmV0dXJuIHN0eWxlOworICAgICAgICByZXR1cm4gbm9kZS5jaGlsZHJlbgorICAgICAgICAgIC5tYXAoKGNoaWxkKSA9PgorICAgICAgICAgICAgdHlwZW9mIGNoaWxkID09PSAnc3RyaW5nJyA/IHVuZGVmaW5lZCA6IGZpbmRHbHlwaChjaGlsZCkKKyAgICAgICAgICApCisgICAgICAgICAgLmZpbmQoQm9vbGVhbik7CisgICAgICB9OworICAgICAgY29uc3QgZ2x5cGggPSBmaW5kR2x5cGgoc2NyZWVuLmdldEJ5Um9sZSgnY2hlY2tib3gnKSk7CisKKyAgICAgIGV4cGVjdChzY3JlZW4uZ2V0QnlSb2xlKCdjaGVja2JveCcsIHsgY2hlY2tlZDogdHJ1ZSB9KSkudG9CZU9uVGhlU2NyZWVuKCk7CisgICAgICBleHBlY3QoZ2x5cGgpLnRvQmVEZWZpbmVkKCk7CisgICAgICBleHBlY3QoCisgICAgICAgIHNpZGUgPT09ICdsZWZ0JyA/IGdseXBoPy5ib3JkZXJMZWZ0V2lkdGggOiBnbHlwaD8uYm9yZGVyUmlnaHRXaWR0aAorICAgICAgKS50b0JlR3JlYXRlclRoYW4oMCk7CisgICAgICBleHBlY3QoCisgICAgICAgIHNpZGUgPT09ICdsZWZ0JworICAgICAgICAgID8gKGdseXBoPy5ib3JkZXJSaWdodFdpZHRoID8/IDApCisgICAgICAgICAgOiAoZ2x5cGg/LmJvcmRlckxlZnRXaWR0aCA/PyAwKQorICAgICAgKS50b0JlKDApOworICAgIH0KKyAgKTsKK30pOworCiBpdCgncmVuZGVycyB1bmNoZWNrZWQgQ2hlY2tib3ggd2l0aCBvblByZXNzJywgYXN5bmMgKCkgPT4gewogICBjb25zdCB0cmVlID0gKAogICAgIGF3YWl0IHJlbmRlcigK' | base64 -D > "$RUNNER_TEMP/checkbox.patch"
+          git apply --check "$RUNNER_TEMP/checkbox.patch"
+          git apply "$RUNNER_TEMP/checkbox.patch"
+          printf '%s' 'aW1wb3J0IFJlYWN0IGZyb20gJ3JlYWN0JzsKaW1wb3J0IHsgSTE4bk1hbmFnZXIsIFBsYXRmb3JtLCBTY3JvbGxWaWV3LCBTdHlsZVNoZWV0LCBUZXh0LCBWaWV3IH0gZnJvbSAncmVhY3QtbmF0aXZlJzsKaW1wb3J0IHsgcmVnaXN0ZXJSb290Q29tcG9uZW50IH0gZnJvbSAnZXhwbyc7CmltcG9ydCB7IFNhZmVBcmVhUHJvdmlkZXIsIFNhZmVBcmVhVmlldyB9IGZyb20gJ3JlYWN0LW5hdGl2ZS1zYWZlLWFyZWEtY29udGV4dCc7CmltcG9ydCBQYXBlclByb3ZpZGVyIGZyb20gJy4uL3NyYy9jb3JlL1BhcGVyUHJvdmlkZXInOwppbXBvcnQgeyBMb2NhbGVQcm92aWRlciB9IGZyb20gJy4uL3NyYy9jb3JlL2xvY2FsZSc7CmltcG9ydCBCZWZvcmUgZnJvbSAnLi4vc3JjL2NvbXBvbmVudHMvQ2hlY2tib3gvQ2hlY2tib3hCZWZvcmUnOwppbXBvcnQgQWZ0ZXIgZnJvbSAnLi4vc3JjL2NvbXBvbmVudHMvQ2hlY2tib3gvQ2hlY2tib3gnOwoKZnVuY3Rpb24gU2FtcGxlKHsgbGFiZWwsIENvbXBvbmVudCB9KSB7CiAgY29uc3QgW2NoZWNrZWQsIHNldENoZWNrZWRdID0gUmVhY3QudXNlU3RhdGUodHJ1ZSk7CiAgcmV0dXJuICgKICAgIDxWaWV3IHN0eWxlPXtzdHlsZXMuc2FtcGxlfT4KICAgICAgPFRleHQ+e2xhYmVsfTwvVGV4dD4KICAgICAgPENvbXBvbmVudCBhY2Nlc3NpYmlsaXR5TGFiZWw9e2xhYmVsfSBzdGF0dXM9e2NoZWNrZWQgPyAnY2hlY2tlZCcgOiAndW5jaGVja2VkJ30gb25QcmVzcz17KCkgPT4gc2V0Q2hlY2tlZCghY2hlY2tlZCl9IC8+CiAgICA8L1ZpZXc+CiAgKTsKfQoKZnVuY3Rpb24gR3JvdXAoe2RpcmVjdGlvbn0pIHsKICByZXR1cm4gKAogICAgPExvY2FsZVByb3ZpZGVyIGRpcmVjdGlvbj17ZGlyZWN0aW9ufT4KICAgICAgPFRleHQgc3R5bGU9e3N0eWxlcy50aXRsZX0+e2RpcmVjdGlvbi50b1VwcGVyQ2FzZSgpfSDCtyB7ZGlyZWN0aW9uID09PSAncnRsJyA/ICfYudmE2KfZhdipINin2YTYp9iu2KrZitin2LEnIDogJ0NoZWNrYm94J308L1RleHQ+CiAgICAgIDxWaWV3IHN0eWxlPXtzdHlsZXMucm93fT4KICAgICAgICA8U2FtcGxlIGxhYmVsPSJCZWZvcmUiIENvbXBvbmVudD17QmVmb3JlfSAvPgogICAgICAgIDxTYW1wbGUgbGFiZWw9IkFmdGVyIiBDb21wb25lbnQ9e0FmdGVyfSAvPgogICAgICA8L1ZpZXc+CiAgICA8L0xvY2FsZVByb3ZpZGVyPgogICk7Cn0KCmZ1bmN0aW9uIFByZXZpZXcoKSB7CiAgY29uc3QgbmF0aXZlUlRMID0gSTE4bk1hbmFnZXIuZ2V0Q29uc3RhbnRzKCkuaXNSVEw7CiAgUmVhY3QudXNlRWZmZWN0KCgpID0+IHsKICAgIEkxOG5NYW5hZ2VyLmFsbG93UlRMKHRydWUpOwogICAgSTE4bk1hbmFnZXIuZm9yY2VSVEwodHJ1ZSk7CiAgfSwgW10pOwogIHJldHVybiAoCiAgICA8U2FmZUFyZWFQcm92aWRlcj4KICAgICAgPFBhcGVyUHJvdmlkZXI+CiAgICAgICAgPFNhZmVBcmVhVmlldyBzdHlsZT17c3R5bGVzLnNhZmV9PgogICAgICAgICAgPFNjcm9sbFZpZXcgY29udGVudENvbnRhaW5lclN0eWxlPXtzdHlsZXMucGFnZX0+CiAgICAgICAgICAgIDxUZXh0IHN0eWxlPXtzdHlsZXMudGl0bGV9PlJlYWN0IE5hdGl2ZSBQYXBlciDCtyAjNTM0NjwvVGV4dD4KICAgICAgICAgICAgPFRleHQ+e1BsYXRmb3JtLk9TfSDCtyBOYXRpdmUgZGlyZWN0aW9uOiB7bmF0aXZlUlRMID8gJ1JUTCcgOiAnTFRSJ308L1RleHQ+CiAgICAgICAgICAgIDxHcm91cCBkaXJlY3Rpb249InJ0bCIgLz4KICAgICAgICAgICAgPEdyb3VwIGRpcmVjdGlvbj0ibHRyIiAvPgogICAgICAgICAgPC9TY3JvbGxWaWV3PgogICAgICAgIDwvU2FmZUFyZWFWaWV3PgogICAgICA8L1BhcGVyUHJvdmlkZXI+CiAgICA8L1NhZmVBcmVhUHJvdmlkZXI+CiAgKTsKfQoKY29uc3Qgc3R5bGVzID0gU3R5bGVTaGVldC5jcmVhdGUoewogIHNhZmU6IHsgZmxleDogMSwgYmFja2dyb3VuZENvbG9yOiAnI2ZmZicgfSwKICBwYWdlOiB7IHBhZGRpbmc6IDI0LCBnYXA6IDE0IH0sCiAgdGl0bGU6IHsgZm9udFNpemU6IDE5LCBmb250V2VpZ2h0OiAnNjAwJyB9LAogIHJvdzogeyBmbGV4RGlyZWN0aW9uOiAncm93JywgZ2FwOiAxNiB9LAogIHNhbXBsZTogeyBmbGV4OiAxLCBnYXA6IDEyLCBwYWRkaW5nOiAxNiwgYWxpZ25JdGVtczogJ2NlbnRlcicsIGJhY2tncm91bmRDb2xvcjogJyNmM2Y0ZjYnLCBib3JkZXJSYWRpdXM6IDEyIH0sCn0pOwoKcmVnaXN0ZXJSb290Q29tcG9uZW50KFByZXZpZXcpOwo=' | base64 -D > example/index.js
+      - name: Install dependencies and verify styles
+        run: |
+          node .yarn/releases/yarn-4.9.1.cjs install --immutable
+          node .yarn/releases/yarn-4.9.1.cjs test --runInBand src/components/__tests__/Checkbox/
+      - name: Generate and build iOS simulator app
+        run: |
+          yarn_bin="$PWD/.yarn/releases/yarn-4.9.1.cjs"
+          xcodebuild -version
+          sim="$(xcrun simctl list devices booted -j | jq -r '[.devices[][] | select(.isAvailable and (.name | startswith("iPhone")))] | first | .udid // empty')"
+          if [ -z "$sim" ]; then
+            sim="$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.isAvailable and (.name | startswith("iPhone")))] | first | .udid // empty')"
+            test -n "$sim"
+            xcrun simctl boot "$sim"
+          fi
+          echo "SIM_ID=$sim" >> "$GITHUB_ENV"
+          cd example
+          node "$yarn_bin" exec expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          workspace="$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          test -n "$workspace"
+          scheme="$(basename "$workspace" .xcworkspace)"
+          mkdir -p "$RUNNER_TEMP/paper-visual"
+          set -o pipefail
+          xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$sim" -derivedDataPath "$RUNNER_TEMP/paper-build" CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/paper-visual/xcodebuild.log" | tail -80
+      - name: Capture the actual simulator
+        run: |
+          evidence="$RUNNER_TEMP/paper-visual"
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcrun simctl status_bar "$SIM_ID" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          app="$(find "$RUNNER_TEMP/paper-build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$app"
+          id="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
+          xcrun simctl install "$SIM_ID" "$app"
+          xcrun simctl launch "$SIM_ID" "$id"
+          sleep 8
+          xcrun simctl io "$SIM_ID" screenshot "$evidence/01-native-ltr.png"
+          xcrun simctl terminate "$SIM_ID" "$id"
+          xcrun simctl launch "$SIM_ID" "$id"
+          sleep 8
+          xcrun simctl io "$SIM_ID" screenshot "$evidence/02-native-rtl.png"
+      - name: Save visual evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: checkbox-ios-visual
+          path: |
+            ${{ runner.temp }}/paper-visual/*.png
+            ${{ runner.temp }}/paper-visual/xcodebuild.log
+          retention-days: 7
+          if-no-files-found: ignore
